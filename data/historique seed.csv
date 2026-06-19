@@ -1,0 +1,39 @@
+id,date_pari,match,marche,selection,cote,mise,statut,gain,freebet,note
+1,2026-06-12,Canada - Bosnie-Herzegovine,Resultat du match (tps reg.),Bosnie-Herzegovine,3.90,5.00,Perdu,0.00,non,
+2,2026-06-11,Mexique - Afrique du Sud,Resultat du match,Nul,4.00,5.00,Perdu,0.00,oui,freebet
+3,2026-06-13,Qatar - Suisse,Resultat du match,Nul,6.25,5.00,Gagne,31.25,non,
+4,2026-06-13,USA - Paraguay,Resultat du match,USA,2.10,5.00,Gagne,10.50,non,
+5,2026-06-14,Bresil - Maroc,Buteur (extra gains),Ismael Saibari,5.60,6.75,Gagne,37.80,non,
+6,2026-06-14,Bresil - Maroc,Resultat du match,Maroc,4.95,5.00,Perdu,0.00,non,
+7,2026-06-14,Haiti - Ecosse,Joueur decisif,Scott McTominay,2.10,5.00,Perdu,0.00,non,
+8,2026-06-14,Haiti - Ecosse,Buteur ou remplacant,Lawrence Shankland,2.10,5.00,Perdu,0.00,non,
+9,2026-06-14,Pays-Bas - Japon,Resultat du match,Nul,3.05,5.00,Gagne,15.25,non,
+10,2026-06-14,Australie - Turquie,Score exact,4-4,1000.00,2.80,Perdu,0.00,non,longshot
+11,2026-06-15,Cote d'Ivoire - Equateur,Resultat du match,Nul,2.95,5.25,Perdu,0.00,non,
+12,2026-06-14,Pays-Bas - Japon,Joueur decisif,Cody Gakpo,2.55,5.00,Perdu,0.00,non,
+13,2026-06-15,Espagne - Cap-Vert,Score exact,0-0,3.20,5.00,Gagne,16.00,non,
+14,2026-06-15,Espagne - Cap-Vert,But ou 3 tirs cadres (periode 00-00),Oui,2.20,5.00,Perdu,0.00,non,
+15,2026-06-15,Espagne - Cap-Vert,Mene a la mi-temps (Fresh Boost),Espagne,2.40,5.00,Perdu,0.00,non,boost
+16,2026-06-15,Espagne - Cap-Vert,Buteur (extra gains),Lamine Yamal,4.25,5.00,Perdu,0.00,non,
+17,2026-06-15,Belgique - Egypte,Resultat du match,Nul,4.30,3.00,Gagne,12.90,non,
+18,2026-06-15,Belgique - Egypte,Resultat du match,Egypte,6.25,3.00,Perdu,0.00,non,
+19,2026-06-16,Arabie Saoudite - Uruguay,Resultat du match,Nul,4.50,2.00,Gagne,9.00,non,
+20,2026-06-15,Belgique - Egypte,Buteur ou remplacant,Romelu Lukaku,10.00,3.00,Perdu,0.00,non,
+21,2026-06-16,Iran - Nouvelle-Zelande,MyCombi (DC + BTTS),Iran/NZ + 2 equipes marquent,3.32,2.90,Perdu,0.00,non,combine
+22,2026-06-16,Arabie Saoudite - Uruguay,Joueur decisif,Federico Valverde,2.20,5.00,Perdu,0.00,non,
+23,2026-06-16,France - Senegal,Resultat du match,Nul,4.60,3.00,Perdu,0.00,non,
+24,2026-06-16,France - Senegal,La France inscrit 1 but ou + (Boost),Oui,2.20,10.00,Gagne,22.00,non,boost
+25,2026-06-16,France - Senegal,Buteur & son equipe gagne,Kylian Mbappe,2.35,3.00,Gagne,4.05,oui,freebet
+26,2026-06-16,France - Senegal,Resultat du match,Nul,100.00,3.00,Perdu,0.00,oui,freebet longshot
+27,2026-06-16,Irak - Norvege,Resultat du match,Nul,7.25,1.05,Perdu,0.00,non,
+28,2026-06-16,France - Senegal,Joueur decisif 2 fois ou +,Michael Olise,5.50,3.00,Perdu,0.00,non,
+29,2026-06-17,Argentine - Algerie,Resultat (extra par but ecart),Algerie,6.75,3.00,Perdu,0.00,non,
+30,2026-06-16,Irak - Norvege,MyCombi (BTTS + Resultat),2 equipes marquent + Norvege,3.18,5.00,Gagne,15.90,non,combine
+31,2026-06-17,Portugal - RD Congo,Buteur coup-franc ou penalty,Cristiano Ronaldo,7.00,3.00,Perdu,0.00,non,
+32,2026-06-17,Argentine - Algerie,MyCombi (BTTS + Resultat),2 equipes marquent + Algerie,17.12,3.00,Perdu,0.00,non,combine
+33,2026-06-17,Portugal - RD Congo,MyCombi (BTTS + Resultat),2 equipes marquent + Portugal,3.51,5.00,Perdu,0.00,non,combine
+34,2026-06-17,Portugal - RD Congo,Resultat (rembourse si nul),RD Congo,2.00,2.00,Annule,2.00,non,rembourse
+35,2026-06-17,Portugal - RD Congo,Le joueur inscrit + de buts que l'adversaire,Cristiano Ronaldo,2.85,7.90,Perdu,0.00,non,
+36,2026-06-17,Portugal - RD Congo,Joueur + remplacant decisif 2 fois ou +,Bruno Fernandes,3.70,1.00,Perdu,0.00,oui,freebet
+37,2026-06-17,Angleterre - Croatie,Buteur 2 fois ou +,Harry Kane,2.25,9.20,Gagne,20.70,non,
+38,2026-06-17,Angleterre - Croatie,Buteur (tps reg.),Harry Kane,2.20,1.00,Gagne,1.20,oui,freebet
