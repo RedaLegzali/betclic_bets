@@ -35,8 +35,8 @@ import streamlit as st
 TZ = ZoneInfo("Europe/Paris")
 ODDS_API_BASE = "https://api.the-odds-api.com/v4"
 DEFAULT_SPORT_KEY = "soccer_fifa_world_cup"   # cle CDM dans The Odds API
-REGION = "fr"                                 # cotes francaises (inclut BetClic)
-BOOKMAKER = "betclic"
+REGION = "eu"                                 # cotes francaises (inclut BetClic)
+BOOKMAKER = None #"betclic"
 MARKETS = "h2h,totals"                         # 1N2 + over/under (1 appel)
 LINEUP_MINUTES_BEFORE = 75                     # compos ~75 min avant le coup d'envoi
 EDGE_MIN = 0.04                                # value minimale pour recommander (4%)
@@ -494,15 +494,94 @@ def candidates(match, settings):
 def risk_level(p):
     return "Faible" if p >= 0.62 else ("Moyen" if p >= 0.45 else "Eleve")
 
-
-def pick_three(cands):
-    """Selectionne 1 pari par palier selon la cote minimale, value>0."""
-    tiers = {"sur": (1.80, 2.50), "equ": (2.50, 3.00), "aud": (3.00, 999)}
+def pick_by_categories(cands):
+    """
+    Retourne les 2 meilleures cotes par catégorie.
+    On n'exige plus edge > 0, sinon l'app peut afficher vide.
+    Tri intelligent : value d'abord, puis confiance modèle.
+    """
+    categories = {
+        "cat_1": {
+            "name": "Cotes 1.50 à 2.00",
+            "min": 1.50,
+            "max": 2.00,
+        },
+        "cat_2": {
+            "name": "Cotes 2.10 à 3.50",
+            "min": 2.10,
+            "max": 3.50,
+        },
+        "cat_3": {
+            "name": "Cotes 3.60 et +",
+            "min": 3.60,
+            "max": 999.00,
+        },
+    }
     out = {}
-    for t, (lo, hi) in tiers.items():
-        elig = [c for c in cands if lo <= c["cote"] < hi and c["edge"] > 0]
-        out[t] = max(elig, key=lambda c: c["edge"]) if elig else None
+    for key, cfg in categories.items():
+        eligible = [
+            c for c in cands
+            if cfg["min"] <= c["cote"] <= cfg["max"]
+        ]
+        eligible = sorted(
+            eligible,
+            key=lambda c: (c["edge"], c["p"], c["conf"]),
+            reverse=True
+        )
+        out[key] = {
+            "name": cfg["name"],
+            "picks": eligible[:2]
+        }
     return out
+
+
+def render_candidate(match, category_name, cand, bank, index):
+    """
+    Affiche une carte pour une cote sélectionnée.
+    """
+    if cand["edge"] >= EDGE_MIN:
+        verdict = "RECOMMANDÉ"
+        badge_class = "b-go"
+    elif cand["edge"] > 0:
+        verdict = "INTÉRESSANT"
+        badge_class = "b-equ"
+    else:
+        verdict = "MEILLEURE OPTION, MAIS PAS VALUE"
+        badge_class = "b-no"
+    stake = stake_for(
+        cand["edge"],
+        cand["cote"],
+        cand["p"],
+        "sur",
+        S,
+        bank
+    )
+    st.markdown(
+        f"""
+        <div class='card'>
+            <div style='display:flex;justify-content:space-between;align-items:center'>
+                <span class='badge b-sur'>{category_name} · Top {index}</span>
+                <span class='badge {badge_class}'>{verdict}</span>
+            </div>
+            <div style='display:flex;justify-content:space-between;align-items:center;margin-top:10px'>
+                <div>
+                    <div class='pick'>{cand['label']}</div>
+                    <div class='muted'>
+                        Confiance {cand['conf']}/100 · risque {risk_level(cand['p']).lower()}
+                        · value {cand['edge']*100:+.1f}%
+                    </div>
+                </div>
+                <div class='cote'>{cand['cote']:.2f}</div>
+            </div>
+            <div class='muted' style='margin-top:8px'>
+                Proba modèle : {cand['p']*100:.0f}% ·
+                Proba bookmaker : {cand['implied']*100:.0f}% ·
+                Mise conseillée : <b style='color:#fff'>{stake:.2f} €</b>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # =====================================================================
@@ -720,9 +799,14 @@ if nav.startswith("📅"):
         hhmm = ko.strftime("%a %d/%m · %H:%M") if ko else ""
         with st.expander(f"⚽ {m['home']} — {m['away']}   ·   {hhmm}", expanded=False):
             cands, P, lh, la = candidates(m, S)
-            picks = pick_three(cands)
-            for t in ("sur", "equ", "aud"):
-                render_tier(m, t, picks[t], bank)
+            categories = pick_by_categories(cands)
+            for cat_key, cat_data in categories.items():
+                st.markdown(f"##### {cat_data['name']}")
+                if not cat_data["picks"]:
+                    st.caption("Aucune cote disponible dans cette catégorie.")
+                else:
+                    for i, cand in enumerate(cat_data["picks"], start=1):
+                        render_candidate(m, cat_data["name"], cand, bank, i)
 
             # --- mode manuel : saisir des cotes BetClic non fournies par l'API ---
             with st.popover("✏️ Saisir des cotes BetClic (manuel)"):
@@ -765,10 +849,10 @@ elif nav.startswith("⭐"):
     allp = []
     for m in matches:
         cands, _, _, _ = candidates(m, S)
-        picks = pick_three(cands)
-        for t, c in picks.items():
-            if c and c["edge"] >= EDGE_MIN:
-                allp.append((m, t, c))
+        categories = pick_by_categories(cands)
+        for cat_key, cat_data in categories.items():
+            for c in cat_data["picks"]:
+                allp.append((m, cat_data["name"], c))
     allp.sort(key=lambda x: x[2]["edge"], reverse=True)
     if not allp:
         st.markdown("<div class='card' style='text-align:center'>"
@@ -777,8 +861,8 @@ elif nav.startswith("⭐"):
                     "<div class='muted'>Rien ne vaut le coup dans la photo actuelle. "
                     "Ne pas jouer est aussi une décision gagnante.</div></div>",
                     unsafe_allow_html=True)
-    for m, t, c in allp[:8]:
-        render_tier(m, t, c, bank)
+    for m, category_name, c in allp[:8]:
+        render_candidate(m, category_name, c, bank, 1)
     st.caption("« À éviter » signifie que la cote ne paie pas le risque — pas que l'équipe va perdre.")
 
 # =====================================================================
